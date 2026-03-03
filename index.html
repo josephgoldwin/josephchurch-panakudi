@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tax · St. Joseph · English/தமிழ்</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ST. JOSEPH BACKGROUND ========== */
+        body {
+            background: linear-gradient(145deg, #f8e3b0 0%, #e4c27a 100%);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            padding-bottom: 2rem;
+            position: relative;
+            min-height: 100vh;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn.pixabay.com/photo/2016/11/29/13/22/st-joseph-1869649_1280.jpg'); /* St. Joseph with Child */
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .card {
+            border: none;
+            border-radius: 2rem 2rem 1.5rem 1.5rem;
+            box-shadow: 0 20px 35px -8px rgba(110, 70, 0, 0.4);
+            background: rgba(255, 250, 235, 0.85);
+            backdrop-filter: blur(3px);
+            animation: cardFade 0.7s;
+        }
+        @keyframes cardFade {
+            0% { opacity: 0.2; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .table {
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(100, 60, 0, 0.2);
+            background: white;
+        }
+        thead {
+            background: #b8860b; /* dark golden */
+            color: white;
+        }
+        td {
+            background-color: #fffff0dd;
+            vertical-align: middle;
+        }
+        tbody tr {
+            animation: rowPop 0.5s ease-out;
+        }
+        @keyframes rowPop {
+            0% { transform: scale(0.98); background-color: #fff3d1; }
+            100% { transform: scale(1); background-color: white; }
+        }
+        .btn-action {
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            transition: all 0.2s;
+        }
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 14px -6px #b8860b;
+        }
+        .tax-dynamic {
+            background-color: #fef7e0;
+            border-left: 4px solid #b8860b;
+        }
+        .tax-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff5d6;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #e4b138;
+            flex-wrap: wrap;
+        }
+        .tax-item .form-control, .tax-item .form-select {
+            width: 140px;
+            border-radius: 30px;
+        }
+        .tax-item .date-input {
+            width: 160px;
+        }
+        .btn-remove-tax {
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+        }
+        .file-preview img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .file-preview img:hover {
+            transform: scale(1.2);
+        }
+        .pdf-badge {
+            background: #8b4513;
+            color: white;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .btn-excel-pdf-print {
+            background: #c49a1a;
+            color: white;
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            font-weight: 500;
+        }
+        .btn-excel-pdf-print:hover {
+            background: #9e7a0e;
+        }
+        .footer-bar {
+            background: #fffae6cc;
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            backdrop-filter: blur(5px);
+        }
+        .search-box {
+            max-width: 300px;
+            border-radius: 50px;
+            border: 1px solid #e4b138;
+            padding-left: 2rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23b8860b' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 0.8rem center;
+            background-size: 1rem;
+        }
+        .image-grid {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .image-thumb {
+            position: relative;
+        }
+        .image-count-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #b8860b;
+            color: white;
+            border-radius: 20px;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+        .modal-img {
+            width: 100%;
+            height: auto;
+        }
+        .btn-save-loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .btn-save-loading::after {
+            content: "";
+            position: absolute;
+            width: 1.2rem;
+            height: 1.2rem;
+            top: calc(50% - 0.6rem);
+            right: 0.8rem;
+            border: 3px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .modal-header-danger {
+            background-color: #b22222;
+            color: white;
+        }
+        .extra-fields-section {
+            background: #ffefc0;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        /* language switcher badge */
+        .lang-switch {
+            background: #b8860b;
+            color: white;
+            border-radius: 50px;
+            padding: 0.4rem 1.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lang-switch:hover {
+            background: #9e7a0e;
+        }
+        /* Address textarea */
+        textarea.form-control {
+            border-radius: 30px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body class="container py-4">
+
+<!-- ========== HEADER WITH LIVE TIME & LANGUAGE SWITCH ========== -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4 footer-bar">
+    <div class="d-flex align-items-center gap-3">
+        <h2 class="fw-bold mb-0"><i class="fas fa-church me-3" style="color:#b8860b;"></i><span id="headerTitle">St. Joseph Parish · Family Tax Manager</span></h2>
+        <button class="lang-switch" id="langToggle">தமிழ்</button>
+    </div>
+    <div class="text-muted"><i class="far fa-clock"></i> <span id="liveTimestamp"></span></div>
+</div>
+
+<!-- ========== MAIN FORM CARD ========== -->
+<div class="card p-4 mb-5">
+    <div class="card-body">
+        <form id="familyForm" class="row g-3 align-items-end" novalidate>
+            <!-- SNo (readonly) -->
+            <div class="col-md-1">
+                <label class="form-label fw-semibold" id="lblSNo">SNo</label>
+                <input type="number" id="snoInput" class="form-control" placeholder="auto" readonly>
+            </div>
+            <!-- ID No -->
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" id="lblIdNo"><i class="fas fa-id-card"></i> ID No</label>
+                <input type="text" id="idNoInput" class="form-control" placeholder="e.g. F-1024" required>
+            </div>
+            <!-- Main Date -->
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" id="lblMainDate"><i class="fas fa-calendar-alt"></i> Main Date</label>
+                <input type="date" id="dateInput" class="form-control" required>
+            </div>
+            <!-- Family Head -->
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" id="lblHeadName"><i class="fas fa-user-tie"></i> Head name</label>
+                <input type="text" id="headNameInput" class="form-control" placeholder="family head" required>
+            </div>
+            <!-- Members -->
+            <div class="col-md-1">
+                <label class="form-label fw-semibold" id="lblMembers"><i class="fas fa-users"></i> Members</label>
+                <input type="number" id="membersInput" class="form-control" value="1" min="1" required>
+            </div>
+            <!-- Address (now textarea) -->
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" id="lblAddress"><i class="fas fa-map-pin"></i> Address</label>
+                <textarea id="addressInput" class="form-control" rows="2" placeholder="Street, city" required></textarea>
+            </div>
+            <!-- Anbiyam -->
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" id="lblAnbiyam"><i class="fas fa-pen"></i> Anbiyam</label>
+                <input type="text" id="anbiyamInput" class="form-control" placeholder="extra info">
+            </div>
+
+            <!-- ===== NEW FIXED FIELDS ===== -->
+            <div class="col-12 extra-fields-section">
+                <h5 class="mb-3" id="additionalTitle"><i class="fas fa-address-card me-2"></i>Additional Details</h5>
+                <div class="row g-3">
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblOccupation">Occupation</label>
+                        <input type="text" id="occupationInput" class="form-control" placeholder="Job">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblMobile">Mobile No</label>
+                        <input type="tel" id="mobileInput" class="form-control" placeholder="+91 99999 99999">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblParish">Parish</label>
+                        <input type="text" id="parishInput" class="form-control" placeholder="Parish name">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblCity">City</label>
+                        <input type="text" id="cityInput" class="form-control" placeholder="City">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblStreet">Street</label>
+                        <input type="text" id="streetInput" class="form-control" placeholder="Street">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold" id="lblArea">Area/Down</label>
+                        <input type="text" id="downInput" class="form-control" placeholder="Area or down">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== DYNAMIC TAX COLUMNS ===== -->
+            <div class="col-md-12 mt-3 mb-2">
+                <label class="fw-bold text-primary" id="lblTaxColumns"><i class="fas fa-coins"></i> Tax columns (amount & date)</label>
+                <div id="taxFieldsContainer" class="d-flex flex-wrap gap-3 mt-2"></div>
+                <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="addTaxBtn"><i class="fas fa-plus-circle"></i> <span id="addTaxText">Add Tax</span></button>
+            </div>
+
+            <!-- ===== IMAGE UPLOAD ===== -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" id="lblImages"><i class="fas fa-images"></i> Images (multiple)</label>
+                <input type="file" id="imageUpload" class="form-control" accept=".png,.jpg,.jpeg,.jfif,.webp" multiple style="border-radius: 50px;">
+                <div id="imagePreview" class="mt-2 d-flex flex-wrap gap-2"></div>
+                <small class="text-muted" id="imageHint">Large files may affect storage.</small>
+            </div>
+
+            <!-- ===== AADHAR PDF ===== -->
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" id="lblAadhar"><i class="fas fa-id-card"></i> Aadhar PDF</label>
+                <input type="file" id="aadharUpload" class="form-control" accept=".pdf" style="border-radius: 50px;">
+                <div id="aadharPreview" class="mt-2"></div>
+            </div>
+
+            <input type="hidden" id="editIndex" value="-1">
+
+            <!-- Form buttons -->
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-action flex-fill" id="saveBtn"><i class="fas fa-save"></i> <span id="saveText">Save</span></button>
+                <button type="reset" class="btn btn-outline-secondary btn-action" id="clearBtn"><i class="fas fa-undo-alt"></i> <span id="newText">New</span></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========== SEARCH & EXPORT ========== -->
+<div class="d-flex flex-wrap justify-content-between align-items-center my-3 gap-2">
+    <div class="d-flex align-items-center gap-2">
+        <i class="fas fa-search text-primary"></i>
+        <input type="text" id="searchInput" class="form-control search-box" placeholder="Search...">
+    </div>
+    <div class="btn-group shadow-sm">
+        <button class="btn btn-excel-pdf-print" id="exportExcelBtn"><i class="fas fa-file-excel"></i> <span id="excelText">Excel</span></button>
+        <button class="btn btn-excel-pdf-print" id="exportPdfBtn"><i class="fas fa-file-pdf"></i> <span id="pdfText">PDF</span></button>
+        <button class="btn btn-excel-pdf-print" id="printTableBtn"><i class="fas fa-print"></i> <span id="printText">Print</span></button>
+    </div>
+</div>
+
+<!-- ========== DATA TABLE ========== -->
+<div class="table-responsive" style="border-radius: 2rem;">
+    <table class="table table-hover align-middle" id="familyTable">
+        <thead>
+            <tr>
+                <th id="thSNo">SNo</th><th id="thIdNo">ID No</th><th id="thDate">Main Date</th><th id="thHead">Head</th>
+                <th id="thMembers">Members</th><th id="thAddress">Address</th><th id="thAnbiyam">Anbiyam</th>
+                <th id="thOccupation">Occupation</th><th id="thMobile">Mobile</th><th id="thParish">Parish</th>
+                <th id="thCity">City</th><th id="thStreet">Street</th><th id="thArea">Area</th>
+                <th class="tax-dynamic" id="thTaxes">Taxes (amount @ date)</th><th id="thImages">Images</th>
+                <th id="thAadhar">Aadhar</th><th id="thInsertTime">Insert time</th><th id="thActions">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<!-- ========== MODALS ========== -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body p-0 text-center">
+                <img src="" id="modalImage" class="img-fluid rounded" style="max-height:80vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header modal-header-danger">
+                <h5 class="modal-title" id="deleteTitle"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fs-5" id="deleteMsg">Are you sure you want to delete this record?</p>
+                <p class="text-danger" id="deleteWarning"><strong>This action cannot be undone.</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="cancelBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+(function() {
+    const STORAGE_KEY = 'familyTaxRecordsFinalV6';
+    let currentEditIndex = -1;
+    let imageFilesData = [];
+    let aadharFileData = null;
+
+    // ----- Language dictionary (English / Tamil) -----
+    const lang = {
+        en: {
+            headerTitle: "St. Joseph Parish · Family Tax Manager",
+            lblSNo: "SNo",
+            lblIdNo: "ID No",
+            lblMainDate: "Main Date",
+            lblHeadName: "Head name",
+            lblMembers: "Members",
+            lblAddress: "Address",
+            lblAnbiyam: "Anbiyam",
+            additionalTitle: "Additional Details",
+            lblOccupation: "Occupation",
+            lblMobile: "Mobile No",
+            lblParish: "Parish",
+            lblCity: "City",
+            lblStreet: "Street",
+            lblArea: "Area/Down",
+            lblTaxColumns: "Tax columns (amount & date)",
+            addTaxText: "Add Tax",
+            lblImages: "Images (multiple)",
+            imageHint: "Large files may affect storage.",
+            lblAadhar: "Aadhar PDF",
+            saveText: "Save",
+            newText: "New",
+            excelText: "Excel",
+            pdfText: "PDF",
+            printText: "Print",
+            thSNo: "SNo", thIdNo: "ID No", thDate: "Main Date", thHead: "Head",
+            thMembers: "Members", thAddress: "Address", thAnbiyam: "Anbiyam",
+            thOccupation: "Occupation", thMobile: "Mobile", thParish: "Parish",
+            thCity: "City", thStreet: "Street", thArea: "Area",
+            thTaxes: "Taxes (amount @ date)", thImages: "Images", thAadhar: "Aadhar",
+            thInsertTime: "Insert time", thActions: "Actions",
+            deleteTitle: "Confirm Deletion",
+            deleteMsg: "Are you sure you want to delete this record?",
+            deleteWarning: "This action cannot be undone.",
+            cancelBtn: "Cancel",
+            confirmDelete: "Delete",
+            searchPlaceholder: "Search..."
+        },
+        ta: {
+            headerTitle: "செயின்ட் ஜோசப் திருச்சபை · குடும்ப வரி மேலாளர்",
+            lblSNo: "வ.எண்",
+            lblIdNo: "அடையாள எண்",
+            lblMainDate: "முதல் தேதி",
+            lblHeadName: "குடும்பத் தலைவர்",
+            lblMembers: "உறுப்பினர்கள்",
+            lblAddress: "முகவரி",
+            lblAnbiyam: "அன்பியம்",
+            additionalTitle: "கூடுதல் விவரங்கள்",
+            lblOccupation: "தொழில்",
+            lblMobile: "கைப்பேசி எண்",
+            lblParish: "திருச்சபை",
+            lblCity: "நகரம்",
+            lblStreet: "தெரு",
+            lblArea: "பகுதி/கீழ்",
+            lblTaxColumns: "வரி நெடுவரிசைகள் (தொகை & தேதி)",
+            addTaxText: "வரி சேர்",
+            lblImages: "படங்கள் (பல)",
+            imageHint: "பெரிய கோப்புகள் சேமிப்பகத்தை பாதிக்கலாம்.",
+            lblAadhar: "ஆதார் PDF",
+            saveText: "சேமி",
+            newText: "புதியது",
+            excelText: "எக்செல்",
+            pdfText: "PDF",
+            printText: "அச்சிடு",
+            thSNo: "வ.எண்", thIdNo: "அடையாள எண்", thDate: "முதல் தேதி", thHead: "தலைவர்",
+            thMembers: "உறுப்பினர்கள்", thAddress: "முகவரி", thAnbiyam: "அன்பியம்",
+            thOccupation: "தொழில்", thMobile: "கைப்பேசி", thParish: "திருச்சபை",
+            thCity: "நகரம்", thStreet: "தெரு", thArea: "பகுதி",
+            thTaxes: "வரிகள் (தொகை & தேதி)", thImages: "படங்கள்", thAadhar: "ஆதார்",
+            thInsertTime: "சேர்க்கும் நேரம்", thActions: "செயல்கள்",
+            deleteTitle: "நீக்குதலை உறுதிசெய்",
+            deleteMsg: "இந்த பதிவை நீக்க விரும்புகிறீர்களா?",
+            deleteWarning: "இதை மீட்க முடியாது.",
+            cancelBtn: "ரத்து செய்",
+            confirmDelete: "நீக்கு",
+            searchPlaceholder: "தேடு..."
+        }
+    };
+    let currentLang = 'en';
+
+    // ----- Language switcher function -----
+    function setLanguage(lng) {
+        currentLang = lng;
+        const t = lang[lng];
+        document.getElementById('headerTitle').innerText = t.headerTitle;
+        document.getElementById('lblSNo').innerText = t.lblSNo;
+        document.getElementById('lblIdNo').innerHTML = `<i class="fas fa-id-card"></i> ${t.lblIdNo}`;
+        document.getElementById('lblMainDate').innerHTML = `<i class="fas fa-calendar-alt"></i> ${t.lblMainDate}`;
+        document.getElementById('lblHeadName').innerHTML = `<i class="fas fa-user-tie"></i> ${t.lblHeadName}`;
+        document.getElementById('lblMembers').innerHTML = `<i class="fas fa-users"></i> ${t.lblMembers}`;
+        document.getElementById('lblAddress').innerHTML = `<i class="fas fa-map-pin"></i> ${t.lblAddress}`;
+        document.getElementById('lblAnbiyam').innerHTML = `<i class="fas fa-pen"></i> ${t.lblAnbiyam}`;
+        document.getElementById('additionalTitle').innerHTML = `<i class="fas fa-address-card me-2"></i>${t.additionalTitle}`;
+        document.getElementById('lblOccupation').innerText = t.lblOccupation;
+        document.getElementById('lblMobile').innerText = t.lblMobile;
+        document.getElementById('lblParish').innerText = t.lblParish;
+        document.getElementById('lblCity').innerText = t.lblCity;
+        document.getElementById('lblStreet').innerText = t.lblStreet;
+        document.getElementById('lblArea').innerText = t.lblArea;
+        document.getElementById('lblTaxColumns').innerHTML = `<i class="fas fa-coins"></i> ${t.lblTaxColumns}`;
+        document.getElementById('addTaxText').innerText = t.addTaxText;
+        document.getElementById('lblImages').innerHTML = `<i class="fas fa-images"></i> ${t.lblImages}`;
+        document.getElementById('imageHint').innerText = t.imageHint;
+        document.getElementById('lblAadhar').innerHTML = `<i class="fas fa-id-card"></i> ${t.lblAadhar}`;
+        document.getElementById('saveText').innerText = t.saveText;
+        document.getElementById('newText').innerText = t.newText;
+        document.getElementById('excelText').innerText = t.excelText;
+        document.getElementById('pdfText').innerText = t.pdfText;
+        document.getElementById('printText').innerText = t.printText;
+        document.getElementById('thSNo').innerText = t.thSNo;
+        document.getElementById('thIdNo').innerText = t.thIdNo;
+        document.getElementById('thDate').innerText = t.thDate;
+        document.getElementById('thHead').innerText = t.thHead;
+        document.getElementById('thMembers').innerText = t.thMembers;
+        document.getElementById('thAddress').innerText = t.thAddress;
+        document.getElementById('thAnbiyam').innerText = t.thAnbiyam;
+        document.getElementById('thOccupation').innerText = t.thOccupation;
+        document.getElementById('thMobile').innerText = t.thMobile;
+        document.getElementById('thParish').innerText = t.thParish;
+        document.getElementById('thCity').innerText = t.thCity;
+        document.getElementById('thStreet').innerText = t.thStreet;
+        document.getElementById('thArea').innerText = t.thArea;
+        document.getElementById('thTaxes').innerText = t.thTaxes;
+        document.getElementById('thImages').innerText = t.thImages;
+        document.getElementById('thAadhar').innerText = t.thAadhar;
+        document.getElementById('thInsertTime').innerText = t.thInsertTime;
+        document.getElementById('thActions').innerText = t.thActions;
+        document.getElementById('deleteTitle').innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${t.deleteTitle}`;
+        document.getElementById('deleteMsg').innerText = t.deleteMsg;
+        document.getElementById('deleteWarning').innerHTML = `<strong>${t.deleteWarning}</strong>`;
+        document.getElementById('cancelBtn').innerText = t.cancelBtn;
+        document.getElementById('confirmDeleteBtn').innerText = t.confirmDelete;
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        // Toggle button text
+        document.getElementById('langToggle').innerText = currentLang === 'en' ? 'தமிழ்' : 'English';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', function() {
+        setLanguage(currentLang === 'en' ? 'ta' : 'en');
+    });
+
+    // ----- delete modal state -----
+    let deleteIndex = null;
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+    document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+        if (deleteIndex !== null) {
+            performDelete(deleteIndex);
+            deleteModal.hide();
+        }
+    });
+
+    // ----- tax management -----
+    let taxList = [{ name: 'Tax1', amount: 0, date: '' }];
+
+    function renderTaxInputs() {
+        const container = document.getElementById('taxFieldsContainer');
+        container.innerHTML = '';
+        taxList.forEach((tax, idx) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'tax-item';
+            wrapper.innerHTML = `
+                <span class="fw-semibold ms-1">${tax.name}:</span>
+                <input type="number" step="0.01" class="form-control form-control-sm tax-amount" data-taxindex="${idx}" placeholder="amount" value="${tax.amount || 0}">
+                <input type="date" class="form-control form-control-sm date-input tax-date" data-taxindex="${idx}" value="${tax.date || ''}">
+            `;
+            if (idx > 0) {
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'btn btn-sm btn-outline-danger btn-remove-tax';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.onclick = (e) => {
+                    e.preventDefault();
+                    taxList.splice(idx, 1);
+                    renderTaxInputs();
+                };
+                wrapper.appendChild(removeBtn);
+            } else {
+                wrapper.appendChild(document.createElement('span')).style.width = '32px';
+            }
+            container.appendChild(wrapper);
+        });
+    }
+
+    document.getElementById('addTaxBtn').addEventListener('click', () => {
+        const newName = `Tax${taxList.length + 1}`;
+        taxList.push({ name: newName, amount: 0, date: '' });
+        renderTaxInputs();
+    });
+
+    // ----- date & time -----
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('dateInput').value = today;
+    function updateLiveTime() {
+        document.getElementById('liveTimestamp').innerText = new Date().toLocaleString();
+    }
+    setInterval(updateLiveTime, 1000);
+    updateLiveTime();
+
+    // ----- toast helper -----
+    function showToast(message, type = 'danger') {
+        const toastContainer = document.querySelector('.toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-white bg-${type} border-0`;
+        toast.setAttribute('role', 'alert');
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        toastContainer.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast, { autohide: true, delay: 4000 });
+        bsToast.show();
+        setTimeout(() => toast.remove(), 5000);
+    }
+
+    // ----- image preview (no size limit) -----
+    const imageInput = document.getElementById('imageUpload');
+    const imagePreview = document.getElementById('imagePreview');
+
+    imageInput.addEventListener('change', function(e) {
+        imagePreview.innerHTML = '';
+        const files = Array.from(e.target.files);
+        imageFilesData = [];
+        const allowedTypes = ['image/png','image/jpeg','image/jpg','image/jfif','image/webp'];
+
+        for (let file of files) {
+            if (!allowedTypes.includes(file.type) && !/\.(png|jpe?g|jfif|webp)$/i.test(file.name)) {
+                alert(`Invalid image: ${file.name}. Only PNG, JPEG, JFIF, WebP allowed.`);
+                imageInput.value = '';
+                imagePreview.innerHTML = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                imageFilesData.push(ev.target.result);
+                const thumb = document.createElement('img');
+                thumb.src = ev.target.result;
+                thumb.style.width = '60px';
+                thumb.style.height = '60px';
+                thumb.className = 'rounded border';
+                imagePreview.appendChild(thumb);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // ----- aadhar preview -----
+    const aadharInput = document.getElementById('aadharUpload');
+    const aadharPreview = document.getElementById('aadharPreview');
+
+    aadharInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        aadharPreview.innerHTML = '';
+        if (!file) {
+            aadharFileData = null;
+            return;
+        }
+        if (file.type !== 'application/pdf' && !file.name.endsWith('.pdf')) {
+            alert('Only PDF files allowed for Aadhar.');
+            aadharInput.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+            aadharFileData = { data: ev.target.result, name: file.name, type: file.type };
+            aadharPreview.innerHTML = `<span class="pdf-badge"><i class="far fa-file-pdf"></i> ${file.name}</span>`;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    function resetUploads() {
+        imageInput.value = '';
+        imagePreview.innerHTML = '';
+        imageFilesData = [];
+        aadharInput.value = '';
+        aadharPreview.innerHTML = '';
+        aadharFileData = null;
+    }
+
+    // ----- local storage -----
+    function getStored() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveStored(data) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+            if (e.name === 'QuotaExceededError') {
+                showToast('Storage quota exceeded. Try removing some records or using smaller files.', 'warning');
+            } else {
+                showToast('Failed to save data: ' + e.message, 'danger');
+            }
+            throw e;
+        }
+    }
+
+    // ----- duplicate ID check -----
+    function isDuplicateId(id, excludeIndex = -1) {
+        const data = getStored();
+        return data.some((item, idx) => idx !== excludeIndex && item.idNo === id);
+    }
+
+    // ----- render table -----
+    function renderTable(filterText = '') {
+        const data = getStored();
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        const filtered = data.filter(item => {
+            if (!filterText) return true;
+            const s = filterText.toLowerCase();
+            return (
+                (item.idNo && item.idNo.toLowerCase().includes(s)) ||
+                (item.headName && item.headName.toLowerCase().includes(s)) ||
+                (item.address && item.address.toLowerCase().includes(s)) ||
+                (item.anbiyam && item.anbiyam.toLowerCase().includes(s)) ||
+                (item.occupation && item.occupation.toLowerCase().includes(s)) ||
+                (item.mobileNo && item.mobileNo.includes(s)) ||
+                (item.parish && item.parish.toLowerCase().includes(s)) ||
+                (item.city && item.city.toLowerCase().includes(s)) ||
+                (item.street && item.street.toLowerCase().includes(s)) ||
+                (item.down && item.down.toLowerCase().includes(s)) ||
+                (item.date && item.date.includes(s))
+            );
+        });
+
+        filtered.forEach((item, idx) => {
+            let taxDisplay = '<span class="fst-italic">none</span>';
+            if (item.taxes && item.taxes.length) {
+                taxDisplay = item.taxes.map(t => {
+                    const datePart = t.date ? ` (${t.date})` : '';
+                    return `<span class="badge bg-light text-dark me-1">${t.name}: $${t.amount || 0}${datePart}</span>`;
+                }).join('');
+            }
+
+            let imagesHtml = '<span class="fst-italic">none</span>';
+            if (item.images && item.images.length) {
+                const first = item.images[0];
+                const count = item.images.length;
+                imagesHtml = `<div class="image-grid"><div class="image-thumb"><img src="${first}" style="width:48px;height:48px;object-fit:cover;border-radius:12px;cursor:pointer" onclick="showImageModal('${first}')">${count > 1 ? `<span class="image-count-badge">+${count-1}</span>` : ''}</div></div>`;
+            }
+
+            let aadharHtml = '<span class="fst-italic">none</span>';
+            if (item.aadharFile && item.aadharFile.data) {
+                aadharHtml = `<a href="${item.aadharFile.data}" target="_blank" class="pdf-badge"><i class="far fa-file-pdf"></i> Aadhar</a>`;
+            }
+
+            const insertTime = item.insertTime || '';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${escapeHtml(item.idNo)}</td>
+                    <td>${escapeHtml(item.date)}</td>
+                    <td>${escapeHtml(item.headName)}</td>
+                    <td>${item.members}</td>
+                    <td>${escapeHtml(item.address)}</td>
+                    <td>${escapeHtml(item.anbiyam || '')}</td>
+                    <td>${escapeHtml(item.occupation || '')}</td>
+                    <td>${escapeHtml(item.mobileNo || '')}</td>
+                    <td>${escapeHtml(item.parish || '')}</td>
+                    <td>${escapeHtml(item.city || '')}</td>
+                    <td>${escapeHtml(item.street || '')}</td>
+                    <td>${escapeHtml(item.down || '')}</td>
+                    <td class="tax-dynamic">${taxDisplay}</td>
+                    <td>${imagesHtml}</td>
+                    <td>${aadharHtml}</td>
+                    <td><small class="text-muted">${insertTime}</small></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning btn-action" onclick="editRow(${data.indexOf(item)})"><i class="fas fa-pen"></i></button>
+                        <button class="btn btn-sm btn-danger btn-action" onclick="showDeleteModal(${data.indexOf(item)})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    window.showImageModal = function(src) {
+        document.getElementById('modalImage').src = src;
+        new bootstrap.Modal(document.getElementById('imageModal')).show();
+    };
+
+    function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        return String(unsafe).replace(/[&<>"]/g, m => {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            if (m === '"') return '&quot;';
+            return m;
+        });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => renderTable(e.target.value));
+
+    // ----- save button animation -----
+    const saveBtn = document.getElementById('saveBtn');
+    function setSaveLoading(loading) {
+        if (loading) {
+            saveBtn.classList.add('btn-save-loading');
+            saveBtn.disabled = true;
+        } else {
+            saveBtn.classList.remove('btn-save-loading');
+            saveBtn.disabled = false;
+        }
+    }
+
+    // ----- form submit -----
+    document.getElementById('familyForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        setSaveLoading(true);
+
+        try {
+            const idNo = document.getElementById('idNoInput').value.trim();
+            const date = document.getElementById('dateInput').value;
+            const headName = document.getElementById('headNameInput').value.trim();
+            const members = parseInt(document.getElementById('membersInput').value, 10);
+            const address = document.getElementById('addressInput').value.trim();
+            const anbiyam = document.getElementById('anbiyamInput').value.trim();
+            const occupation = document.getElementById('occupationInput').value.trim();
+            const mobileNo = document.getElementById('mobileInput').value.trim();
+            const parish = document.getElementById('parishInput').value.trim();
+            const city = document.getElementById('cityInput').value.trim();
+            const street = document.getElementById('streetInput').value.trim();
+            const down = document.getElementById('downInput').value.trim();
+
+            if (!idNo || !date || !headName || !address) {
+                alert('Please fill all required fields');
+                setSaveLoading(false);
+                return;
+            }
+
+            const excludeIndex = currentEditIndex >= 0 ? currentEditIndex : -1;
+            if (isDuplicateId(idNo, excludeIndex)) {
+                showToast('Duplicate ID Number! Please use a unique ID.', 'warning');
+                setSaveLoading(false);
+                return;
+            }
+
+            const taxContainers = document.querySelectorAll('.tax-item');
+            const taxes = [];
+            taxContainers.forEach((container, idx) => {
+                const nameSpan = container.querySelector('.fw-semibold');
+                const name = nameSpan ? nameSpan.innerText.replace(':', '') : `Tax${idx+1}`;
+                const amountInput = container.querySelector('.tax-amount');
+                const dateInput = container.querySelector('.tax-date');
+                const amount = amountInput ? parseFloat(amountInput.value) || 0 : 0;
+                const taxDate = dateInput ? dateInput.value : '';
+                taxes.push({ name, amount, date: taxDate });
+            });
+            taxList = taxes;
+
+            let finalImages = imageFilesData.length ? imageFilesData.slice() : null;
+            let finalAadhar = aadharFileData ? { ...aadharFileData } : null;
+
+            if (currentEditIndex >= 0) {
+                const old = getStored()[currentEditIndex];
+                if (old) {
+                    if (!imageFilesData.length) finalImages = old.images ? old.images.slice() : [];
+                    if (!aadharFileData) finalAadhar = old.aadharFile ? { ...old.aadharFile } : null;
+                }
+            }
+
+            const insertTime = new Date().toLocaleString();
+
+            const record = {
+                idNo, date, headName, members, address, anbiyam,
+                occupation, mobileNo, parish, city, street, down,
+                taxes: taxList,
+                images: finalImages || [],
+                aadharFile: finalAadhar,
+                insertTime
+            };
+
+            let data = getStored();
+            if (currentEditIndex >= 0) {
+                data[currentEditIndex] = record;
+                currentEditIndex = -1;
+                document.getElementById('editIndex').value = -1;
+            } else {
+                data.push(record);
+            }
+
+            saveStored(data);
+            renderTable(document.getElementById('searchInput').value);
+
+            e.target.reset();
+            document.getElementById('dateInput').value = today;
+            taxList = [{ name: 'Tax1', amount: 0, date: '' }];
+            renderTaxInputs();
+            resetUploads();
+            document.getElementById('editIndex').value = -1;
+            document.getElementById('snoInput').value = '';
+
+            showToast('Record saved successfully!', 'success');
+        } catch (err) {
+            if (!err.message.includes('quota')) {
+                showToast('An error occurred: ' + err.message, 'danger');
+            }
+        } finally {
+            setSaveLoading(false);
+        }
+    });
+
+    // ----- edit row -----
+    window.editRow = function(index) {
+        const data = getStored();
+        const rec = data[index];
+        if (!rec) return;
+
+        document.getElementById('snoInput').value = index + 1;
+        document.getElementById('idNoInput').value = rec.idNo || '';
+        document.getElementById('dateInput').value = rec.date || today;
+        document.getElementById('headNameInput').value = rec.headName || '';
+        document.getElementById('membersInput').value = rec.members || 1;
+        document.getElementById('addressInput').value = rec.address || '';
+        document.getElementById('anbiyamInput').value = rec.anbiyam || '';
+        document.getElementById('occupationInput').value = rec.occupation || '';
+        document.getElementById('mobileInput').value = rec.mobileNo || '';
+        document.getElementById('parishInput').value = rec.parish || '';
+        document.getElementById('cityInput').value = rec.city || '';
+        document.getElementById('streetInput').value = rec.street || '';
+        document.getElementById('downInput').value = rec.down || '';
+
+        if (rec.taxes && rec.taxes.length) {
+            taxList = rec.taxes.map(t => ({ ...t }));
+        } else {
+            taxList = [{ name: 'Tax1', amount: 0, date: '' }];
+        }
+        renderTaxInputs();
+
+        imagePreview.innerHTML = '';
+        imageFilesData = rec.images && Array.isArray(rec.images) ? rec.images.slice() : [];
+        imageFilesData.forEach(src => {
+            const thumb = document.createElement('img');
+            thumb.src = src;
+            thumb.style.width = '60px';
+            thumb.style.height = '60px';
+            thumb.className = 'rounded border';
+            imagePreview.appendChild(thumb);
+        });
+
+        aadharPreview.innerHTML = '';
+        aadharFileData = rec.aadharFile ? { ...rec.aadharFile } : null;
+        if (aadharFileData) {
+            aadharPreview.innerHTML = `<span class="pdf-badge"><i class="far fa-file-pdf"></i> ${aadharFileData.name || 'Aadhar'}</span>`;
+        }
+
+        currentEditIndex = index;
+        document.getElementById('editIndex').value = index;
+    };
+
+    window.showDeleteModal = function(index) {
+        deleteIndex = index;
+        deleteModal.show();
+    };
+
+    function performDelete(index) {
+        const data = getStored();
+        data.splice(index, 1);
+        try {
+            saveStored(data);
+            renderTable(document.getElementById('searchInput').value);
+            if (currentEditIndex === index) {
+                document.getElementById('familyForm').reset();
+                document.getElementById('dateInput').value = today;
+                taxList = [{ name: 'Tax1', amount: 0, date: '' }];
+                renderTaxInputs();
+                resetUploads();
+                currentEditIndex = -1;
+                document.getElementById('editIndex').value = -1;
+                document.getElementById('snoInput').value = '';
+            }
+            showToast('Record deleted successfully.', 'success');
+        } catch (err) {}
+    }
+
+    document.getElementById('clearBtn').addEventListener('click', function() {
+        currentEditIndex = -1;
+        document.getElementById('editIndex').value = -1;
+        taxList = [{ name: 'Tax1', amount: 0, date: '' }];
+        renderTaxInputs();
+        resetUploads();
+        document.getElementById('dateInput').value = today;
+        document.getElementById('snoInput').value = '';
+    });
+
+    // ----- exports -----
+    document.getElementById('exportExcelBtn').addEventListener('click', function() {
+        const table = document.getElementById('familyTable');
+        const wb = XLSX.utils.table_to_book(table, { sheet: "Families", raw: true });
+        XLSX.writeFile(wb, "family_tax_records.xlsx");
+    });
+
+    document.getElementById('printTableBtn').addEventListener('click', function() {
+        const printTable = document.getElementById('familyTable').cloneNode(true);
+        printTable.querySelectorAll('tr').forEach(row => {
+            const lastCell = row.lastElementChild;
+            if (lastCell && row.rowIndex !== 0) lastCell.innerHTML = '—';
+        });
+        const win = window.open('', '_blank');
+        win.document.write(`
+            <html>
+                <head><title>Family Tax Print</title>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+                <style>body{padding:2rem;} td,th{border:1px solid #dee2e6;}</style>
+            </head><body>${printTable.outerHTML}</body></html>
+        `);
+        win.document.close();
+        win.print();
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', function() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.text("Family Tax Records", 14, 16);
+        doc.autoTable({ html: '#familyTable', startY: 25, theme: 'grid', styles: { fontSize: 8 } });
+        doc.save('family_tax.pdf');
+    });
+
+    // initialise
+    renderTaxInputs();
+    renderTable();
+    setLanguage('en'); // start with English
+})();
+</script>
+</body>
+</html>
